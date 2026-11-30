@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniEats | Campus Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Uni<span>Eats.</span></a>
+    <nav>
+      <a href="#home">Home</a><a href="#vendors">Vendors</a><a href="#menu">Menu</a><a href="#track">My orders</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-light" id="accountBtn">Sign in</button>
+      <button class="btn btn-dark" id="cartBtn">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR CAMPUS, YOUR CRAVINGS</p>
+        <h1>Good food.<br><em>Better</em> campus life.</h1>
+        <p class="hero-text">Discover campus favourites, order ahead and collect your meal when it suits you.</p>
+        <a class="btn btn-dark" href="#menu">Explore the menu <span>↗</span></a>
+        <div class="hero-note"><span class="status-dot"></span> Local campus vendors · Easy pickup</div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1100" alt="Fresh colourful meal bowl">
+        <div class="image-tag"><strong>Made fresh</strong><small>Picked up on your schedule</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="vendors">
+      <div class="section-heading">
+        <div><p class="eyebrow">MEET YOUR CAMPUS COOKS</p><h2>Find your favourite vendor</h2></div>
+        <p class="muted">Check who's serving today.</p>
+      </div>
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">FRESH FROM THE CAFETERIA</p><h2>What are you craving?</h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search food or vendor..." aria-label="Search food or vendor"></div>
+      </div>
+      <div class="category-row" id="categoryRow"></div>
+      <div class="food-grid" id="foodGrid"></div>
+      <p class="empty-state hidden" id="emptyState">No items found. Try another search or category.</p>
+    </section>
+
+    <section class="section track-section" id="track">
+      <div class="section-heading">
+        <div><p class="eyebrow">NO MORE GUESSING</p><h2>Your order, at a glance</h2></div>
+        <span class="pill">Live demo tracker</span>
+      </div>
+      <div id="trackingPanel" class="tracking-panel">
+        <div><strong>No active order yet</strong><p class="muted">Place a demo order and your progress will appear here.</p></div>
+      </div>
+    </section>
+
+    <section class="section review-section" id="reviews">
+      <div class="section-heading">
+        <div><p class="eyebrow">SHARE THE LOVE</p><h2>Rate your campus bites</h2></div>
+      </div>
+      <form id="reviewForm" class="review-form">
+        <label>Your name<input id="reviewName" required placeholder="e.g. Aina"></label>
+        <label>Food item<select id="reviewFood"></select></label>
+        <label>Rating<select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Okay</option><option value="2">★★ - Could be better</option><option value="1">★ - Not for me</option></select></label>
+        <label class="review-wide">Your review<textarea id="reviewText" required rows="3" placeholder="Tell other students what you thought..."></textarea></label>
+        <button class="btn btn-dark" type="submit">Submit review</button>
+      </form>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home">Uni<span>Eats.</span></a><p>Good food makes campus feel like home.</p><small>Student project prototype · © 2026 UniEats</small></footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="cartOverlay">
+    <aside class="drawer">
+      <div class="modal-heading"><div><p class="eyebrow">YOUR ORDER</p><h2>Your cart</h2></div><button class="icon-btn" data-close="cartOverlay">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">RM 0.00</strong></div>
+      <button class="btn btn-dark full-width" id="checkoutBtn">Continue to checkout</button>
+    </aside>
+  </div>
+
+  <!-- Checkout -->
+  <div class="overlay" id="checkoutOverlay">
+    <section class="modal">
+      <div class="modal-heading"><div><p class="eyebrow">ALMOST THERE</p><h2>Checkout</h2></div><button class="icon-btn" data-close="checkoutOverlay">×</button></div>
+      <form id="checkoutForm" class="stack-form">
+        <label>Pickup time<select id="pickupTime" required><option value="">Choose a pickup time</option><option>As soon as possible (15–20 min)</option><option>12:00 PM – 12:15 PM</option><option>12:15 PM – 12:30 PM</option><option>1:00 PM – 1:15 PM</option><option>1:15 PM – 1:30 PM</option><option>2:00 PM – 2:15 PM</option></select></label>
+        <label>Payment method<select id="paymentMethod" required><option value="">Choose payment method</option><option>Pay at pickup</option><option>Demo e-wallet</option><option>Demo card payment</option></select></label>
+        <p class="notice">Demo only: no real payment is collected. Do not enter card numbers or banking details.</p>
+        <div class="cart-total"><span>Amount due</span><strong id="checkoutTotal">RM 0.00</strong></div>
+        <button class="btn btn-dark full-width" type="submit">Place demo order</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Student account -->
+  <div class="overlay" id="accountOverlay">
+    <section class="modal">
+      <div class="modal-heading"><div><p class="eyebrow">WELCOME TO UNIEATS</p><h2 id="accountTitle">Student sign in</h2></div><button class="icon-btn" data-close="accountOverlay">×</button></div>
+      <div class="tab-row"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+      <form id="accountForm" class="stack-form">
+        <label>Student name<input id="studentName" placeholder="Your name" required></label>
+        <label>Email address<input id="studentEmail" type="email" placeholder="name@student.edu" required></label>
+        <label>Password<input id="studentPassword" type="password" minlength="4" placeholder="At least 4 characters" required></label>
+        <button class="btn btn-dark full-width" id="accountSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="notice">Prototype account only. Details are stored in this browser for demonstration, not securely authenticated.</p>
+      <button class="text-button hidden" id="logoutBtn">Sign out</button>
+    </section>
+  </div>
+
+  <!-- Vendor dashboard -->
+  <div class="overlay" id="vendorOverlay">
+    <section class="modal modal-wide">
+      <div class="modal-heading"><div><p class="eyebrow">CAMPUS PARTNER</p><h2>Vendor dashboard</h2></div><button class="icon-btn" data-close="vendorOverlay">×</button></div>
+      <p class="muted">Demo controls for your cafeteria vendors.</p>
+      <div id="vendorDashboard" class="dashboard-list"></div>
+      <p class="notice">For your assignment prototype only. A real vendor dashboard needs secure vendor accounts and a database.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <button class="admin-fab" id="vendorDashboardBtn" title="Open vendor dashboard">⚙ Vendor</button>
+  <script src="script.js"></script>
+</body>
+</html>
